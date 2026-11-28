@@ -1,0 +1,47 @@
+.ef-top-navbar {
+  width: 100%;
+  max-width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  background: var(--ef-surface, #ffffff);
+  border-bottom: 1px solid var(--ef-border, #e4dfd4);
+}
+
+.ef-top-navbar .breadcrumb {
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ef-muted, var(--ef-text-muted, #657288));
+}
+
+.ef-top-navbar .breadcrumb b {
+  color: var(--ef-text, var(--ef-text-primary, #162238));
+  font-weight: 700;
+}
+
+.ef-top-navbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.app .main > header:has(.ef-top-navbar),
+.app .main > .ef-top-navbar {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}

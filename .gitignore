@@ -1,0 +1,13 @@
+backend/.venv/
+backend/.venv313/
+.venv/
+backend/__pycache__/
+__pycache__/
+*.py[cod]
+dataset/
+frontend/node_modules/
+frontend/.vite/
+backend/static/
+.env
+.env.*
+!.env.example

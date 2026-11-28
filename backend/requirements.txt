@@ -1,0 +1,15 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+joblib==1.6.0
+numpy==2.5.4
+pandas==3.1.0
+scikit-learn==1.9.1
+mediapipe
+ultralytics
+opencv-python
+torch>=2.0,<3
+torchvision>=0.15,<1
+pillow>=10,<12
+pymongo[srv]>=4.6,<5
+python-dotenv>=1,<2
+av>=14,<17

@@ -1,0 +1,776 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap');
+
+.auth-page {
+  --navy: #1b2b4b;
+  --navy-2: #121e36;
+  --gold: #b08d57;
+  --gold-light: #d9b677;
+  --surface: #f8f4ea;
+  --line: #e4ddcc;
+  --field: #fcfaf5;
+  --muted: #646c7b;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+  padding: clamp(16px, 3vw, 36px);
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(217, 182, 119, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 90%, rgba(27, 43, 75, 0.06), transparent 40%), #f7f3ea;
+  color: var(--navy);
+  font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+}
+
+/* The shared ExamFlow stylesheet also styles every <main> element. Keep the
+   auth screen independent so its background reaches both viewport edges. */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+  background: #f7f3ea;
+}
+
+main.auth-page {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: clamp(16px, 3vw, 36px);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(217, 182, 119, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 90%, rgba(27, 43, 75, 0.06), transparent 40%), #f7f3ea;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Keep the shell and both columns inside the available viewport height. */
+main.auth-page .auth-shell {
+  height: 100%;
+  min-height: 0;
+}
+
+main.auth-page .auth-panel {
+  min-height: 0;
+}
+
+@media (min-width: 851px) {
+  main.auth-page .auth-shell {
+    align-items: stretch;
+  }
+
+  main.auth-page .auth-shell > .auth-aside {
+    position: relative;
+    top: auto;
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+    margin: 8px 8px 8px 0;
+  }
+}
+
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+  box-sizing: border-box;
+}
+
+/* การ์ดใหญ่พื้นสีเดียวเต็มกรอบ ไม่มีขอบขาวคั่น */
+.auth-shell {
+  width: min(1100px, 100%);
+  max-width: 1320px;
+  min-height: min(540px, calc(100dvh - 56px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid rgba(27, 43, 75, 0.09);
+  box-shadow:
+    0 24px 56px rgba(27, 43, 75, 0.1),
+    0 4px 12px rgba(27, 43, 75, 0.05);
+}
+
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 28px 22px;
+  background:
+    radial-gradient(
+      circle at 100% 0,
+      rgba(238, 227, 206, 0.9) 0 118px,
+      rgba(242, 234, 219, 0.65) 118px 210px,
+      transparent 210px
+    ),
+    radial-gradient(
+      circle at 0 100%,
+      rgba(238, 227, 206, 0.9) 0 116px,
+      rgba(242, 234, 219, 0.65) 116px 206px,
+      transparent 206px
+    ),
+    #f8f4ea;
+}
+
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  font-family: 'Noto Serif Thai', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.auth-brand:hover {
+  opacity: 0.88;
+}
+
+/* โลโก้มุมบนซ้าย โทนกรมท่า-ทองแบบเดียวกับฝั่งขวา */
+.auth-logo {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(155deg, #22355e 0%, var(--navy) 100%);
+  color: var(--gold-light);
+  border: 1px solid rgba(217, 182, 119, 0.35);
+  box-shadow: 0 8px 18px rgba(27, 43, 75, 0.16);
+}
+
+.auth-content {
+  width: min(336px, 100%);
+  margin: auto;
+  padding: 6px 0 0;
+}
+
+.auth-content h1 {
+  margin: 0;
+  font-family: 'Noto Serif Thai', serif;
+  font-size: clamp(21px, 1.8vw, 25px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.auth-subtitle {
+  margin: 8px 0 24px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ฟิลด์ */
+.auth-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-label > span {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.auth-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-field > svg {
+  position: absolute;
+  left: 15px;
+  width: 17px;
+  height: 17px;
+  color: var(--navy);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.auth-field input {
+  width: 100%;
+  height: 40px;
+  padding: 0 40px 0 42px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--navy);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 400;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.auth-field input::placeholder {
+  color: #9aa0ac;
+}
+
+.auth-field input:hover {
+  border-color: #d3c8b2;
+}
+
+.auth-field input:focus {
+  outline: none;
+  border-color: var(--navy);
+  background: var(--field);
+  box-shadow: 0 0 0 4px rgba(27, 43, 75, 0.09);
+}
+
+.auth-eye {
+  position: absolute;
+  right: 5px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #4b5563;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.auth-eye:hover {
+  background: rgba(27, 43, 75, 0.07);
+  color: var(--navy);
+}
+
+/* บทบาท */
+.auth-content fieldset {
+  margin-bottom: 10px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.auth-content legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.auth-roles button {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.auth-roles button:hover:not(.active) {
+  border-color: #d3c8b2;
+  color: var(--navy);
+}
+
+.auth-roles button.active {
+  border-color: var(--navy);
+  background: #efe7d6;
+  color: var(--navy);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--navy);
+}
+
+/* จดจำอีเมล */
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 0 10px;
+  font-size: 12.5px;
+}
+
+.auth-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+
+.auth-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  display: grid;
+  place-content: center;
+  border: 1.5px solid var(--navy);
+  border-radius: 6px;
+  background: var(--field);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.auth-check input:checked {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.auth-check input:checked::after {
+  content: '';
+  width: 10px;
+  height: 5.5px;
+  margin-top: -1.5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg);
+}
+
+/* ปุ่ม */
+.auth-error {
+  margin: 0 0 14px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: 1px solid #f0c7c2;
+  background: #fbe9e7;
+  color: #a33b3b;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.auth-submit {
+  width: 100%;
+  height: 40px;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(27, 43, 75, 0.18);
+  transition:
+    background-color 0.16s ease,
+    transform 0.14s ease,
+    box-shadow 0.16s ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+  background: var(--navy-2);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(27, 43, 75, 0.22);
+}
+
+.auth-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.auth-switch {
+  width: 100%;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1.5px solid var(--navy);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    transform 0.14s ease;
+}
+
+.auth-switch:hover {
+  background: rgba(27, 43, 75, 0.06);
+  transform: translateY(-1px);
+}
+
+.auth-switch:active {
+  transform: translateY(0);
+}
+
+.auth-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #555d6c;
+}
+
+.auth-submit:focus-visible,
+.auth-switch:focus-visible,
+.auth-roles button:focus-visible,
+.auth-eye:focus-visible,
+.auth-check input:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* ฝั่งขวา */
+.auth-aside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 24px 22px;
+  margin: 8px 8px 8px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(
+      125% 80% at 100% 100%,
+      rgba(241, 218, 180, 0.92) 0%,
+      rgba(185, 167, 156, 0.55) 24%,
+      rgba(102, 102, 127, 0.35) 48%,
+      rgba(30, 47, 85, 0) 76%
+    ),
+    linear-gradient(160deg, #22355e 0%, #1b2b4b 60%, #15223c 100%);
+}
+
+.auth-illustration {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  padding: 6px;
+}
+
+.auth-orbit,
+.auth-illustration::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 190px;
+  height: 190px;
+  border-style: dashed;
+  border-color: rgba(217, 182, 119, 0.24);
+}
+
+.orbit-two {
+  width: 270px;
+  height: 270px;
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.auth-illustration::before {
+  width: 350px;
+  height: 350px;
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+.auth-card {
+  position: relative;
+  width: 176px;
+  padding: 18px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 44px rgba(10, 18, 36, 0.26);
+  transition: transform 0.25s ease;
+}
+
+.auth-card:hover {
+  transform: translateY(-3px);
+}
+
+.auth-card > span {
+  display: grid;
+  margin-bottom: 4px;
+  color: var(--gold-light);
+}
+
+.auth-card > span svg path:first-child {
+  fill: currentColor;
+}
+
+.auth-card b {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.auth-card small {
+  font-size: 11.5px;
+  color: rgba(246, 248, 252, 0.86);
+}
+
+.auth-card > div {
+  width: 32px;
+  height: 2.5px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--gold-light);
+}
+
+.auth-aside > p {
+  position: relative;
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.38;
+  font-weight: 500;
+}
+
+.auth-aside > small {
+  position: relative;
+  margin-top: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* ตัววัดความแข็งแรงของรหัสผ่าน */
+.auth-pw-meter {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--field);
+}
+
+.auth-pw-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.auth-pw-bars > span {
+  height: 5px;
+  border-radius: 999px;
+  background: #e6dfd0;
+  transition: background-color 0.2s ease;
+}
+
+.auth-pw-bars[data-level='weak'] > span:nth-child(1) {
+  background: #c84b31;
+}
+
+.auth-pw-bars[data-level='medium'] > span:nth-child(1),
+.auth-pw-bars[data-level='medium'] > span:nth-child(2),
+.auth-pw-bars[data-level='medium'] > span:nth-child(3) {
+  background: var(--gold);
+}
+
+.auth-pw-bars[data-level='strong'] > span {
+  background: var(--navy);
+}
+
+.auth-pw-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.auth-pw-hint {
+  color: var(--muted);
+}
+
+.auth-pw-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.auth-pw-badge.is-weak {
+  background: #fbe9e7;
+  color: #a33b3b;
+}
+
+.auth-pw-badge.is-medium {
+  background: #efe7d6;
+  color: #8b6934;
+}
+
+.auth-pw-badge.is-strong {
+  background: #e3e9f4;
+  color: var(--navy);
+}
+
+.auth-pw-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.auth-pw-checks li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.15s ease;
+}
+
+.auth-pw-checks li.is-ok {
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.auth-pw-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c6bfb0;
+  flex: 0 0 auto;
+}
+
+.auth-pw-checks li.is-ok .auth-pw-dot {
+  background: var(--navy);
+}
+
+@media (max-width: 1024px) {
+  .auth-shell {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    min-height: auto;
+  }
+  .auth-aside {
+    margin: 10px 10px 10px 0;
+  }
+}
+
+@media (max-width: 960px) {
+ .auth-shell {
+    width: min(440px, 100%);
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 20px;
+  }
+  .auth-aside {
+    display: none;
+  }
+  .auth-panel {
+    padding: 20px;
+  }
+  .auth-content h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-pw-checks {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page *,
+  .auth-page *::before,
+  .auth-page *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The shared compact scrollbar hides the browser scrollbar globally. Login
+   should keep the normal scrollbar available when its content needs it. */
+html.compact-page-scroll {
+  scrollbar-width: auto !important;
+}
+
+html.compact-page-scroll::-webkit-scrollbar {
+  display: block !important;
+  width: auto;
+  height: auto;
+}
+
+main.auth-page {
+  scrollbar-width: auto !important;
+}
+
+main.auth-page::-webkit-scrollbar {
+  display: block !important;
+  width: auto;
+  height: auto;
+}
